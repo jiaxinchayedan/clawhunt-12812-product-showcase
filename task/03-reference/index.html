@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品展示 · Visual Coding 3D 场景 · 难度：中等 · 便携保温杯展示台</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --gap: 16px;
+    --panel-width: 320px;
+    --page-bg: #f3f5f7;
+    --stage-bg: #e9edf1;
+    --card-bg: #ffffff;
+    --line: #d9dee5;
+    --ink: #1c2026;
+    --ink-soft: #5b6470;
+    --accent: #1f6feb;
+    --accent-soft: #eef4ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    height: 100vh;
+    padding: var(--gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--panel-width);
+    gap: var(--gap);
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  #stage {
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--stage-bg);
+  }
+  #view {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #view.dragging { cursor: grabbing; }
+  #panel {
+    width: var(--panel-width);
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  #panel header { padding-bottom: 4px; }
+  .eyebrow { margin: 0 0 4px; font-size: 12px; color: var(--ink-soft); letter-spacing: 0.02em; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 650; }
+  h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.08em; }
+  .card { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+  #readout-name { margin: 0 0 8px; font-size: 20px; font-weight: 650; }
+  .dims { margin: 0; display: grid; gap: 4px; }
+  .dims div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .dims dt { color: var(--ink-soft); }
+  .dims dd { margin: 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #colorway-buttons { display: grid; gap: 8px; }
+  .colorway {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .colorway:hover { border-color: #b6c0cc; }
+  .colorway[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .colorway:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(28, 32, 38, 0.18);
+  }
+  .colorway .chip + .chip { margin-left: -6px; }
+  #part-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  #part-list li { display: flex; align-items: center; gap: 8px; }
+  #part-list .part-name { width: 52px; }
+  #part-list .part-geo { color: var(--ink-soft); font-size: 12px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  .view-line { margin: 0; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #panel footer { margin-top: auto; color: var(--ink-soft); font-size: 12px; }
+  #panel footer p { margin: 0; }
+</style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="view" role="img" aria-label="便携保温杯三维展示：拖拽旋转，滚轮缩放"></canvas>
+  </main>
+  <aside id="panel" aria-label="参数面板">
+    <header>
+      <p class="eyebrow">产品展示 · Visual Coding 3D 场景 · 难度：中等</p>
+      <h1>便携保温杯展示台</h1>
+    </header>
+
+    <section class="card" aria-labelledby="h-current">
+      <h2 id="h-current">当前配色</h2>
+      <p id="readout-name">—</p>
+      <dl class="dims">
+        <div><dt>高度</dt><dd id="readout-height">—</dd></div>
+        <div><dt>直径</dt><dd id="readout-diameter">—</dd></div>
+        <div><dt>容量</dt><dd id="readout-capacity">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="h-colorways">
+      <h2 id="h-colorways">配色</h2>
+      <div id="colorway-buttons" role="group" aria-label="配色切换"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-parts">
+      <h2 id="h-parts">部件</h2>
+      <ul id="part-list"></ul>
+      <p class="view-line" id="view-line">视角 —</p>
+    </section>
+
+    <footer>
+      <p>拖拽旋转 · 滚轮缩放</p>
+      <p>俯仰 5°–80° · 距离 3.2–10.0</p>
+    </footer>
+  </aside>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="src/scene-data.js"></script>
+  <script src="src/scene.js"></script>
+</body>
+</html>

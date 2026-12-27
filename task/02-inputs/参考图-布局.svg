@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+  <title>布局参考图 · 便携保温杯展示台</title>
+  <desc>1440×900 首屏布局：左侧画布（1072×868），右侧 320 px 参数面板；画布里是展台上的保温杯，六个部件都有标注。自绘的虚构示例，不含真实产品数据。</desc>
+
+  <!-- 页面底色 -->
+  <rect width="1440" height="900" fill="#f3f5f7"/>
+
+  <!-- 尺寸标注：画布宽 -->
+  <g stroke="#1f6feb" stroke-width="1" fill="none">
+    <path d="M16 8 H420 M684 8 H1088 M16 4 V12 M1088 4 V12"/>
+    <path d="M1104 8 H1234 M1294 8 H1424 M1104 4 V12 M1424 4 V12"/>
+  </g>
+  <g font-size="11" fill="#1f6feb" text-anchor="middle">
+    <text x="552" y="12">画布 1070 px（舞台 1072 px，含 1 px 边框）</text>
+    <text x="1264" y="12">320 px</text>
+  </g>
+
+  <!-- 画布 -->
+  <rect x="16" y="16" width="1072" height="868" rx="12" fill="#e9edf1" stroke="#d9dee5"/>
+  <g font-size="14" fill="#5b6470">
+    <text x="40" y="52">画布（three.js · WebGL）</text>
+    <text x="40" y="74" font-size="12">Mesh × 6 · 不加地面与背景网格</text>
+  </g>
+
+  <!-- 展台 -->
+  <path d="M240 668 V714 A312 105 0 0 0 864 714 V668 Z" fill="#8f98a4"/>
+  <ellipse cx="552" cy="668" rx="312" ry="105" fill="#a7afba"/>
+  <!-- 杯子的投影 -->
+  <path d="M477 650 L330 600 L372 578 L520 628 Z" fill="#8f98a4" opacity="0.55"/>
+
+  <!-- 提环（下半圈藏在杯盖里） -->
+  <path d="M499.4 235.4 A52.6 60 0 0 1 604.6 235.4" fill="none" stroke="#2f3338" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- 杯身 -->
+  <path d="M477 641 V399 C477 372 486 356 493 343 V325 H611 V343 C618 356 627 372 627 399 V641 A75 26 0 0 0 477 641 Z" fill="#4277b8"/>
+  <!-- 密封圈 -->
+  <path d="M488.6 309.5 V325 A63.4 22 0 0 0 615.4 325 V309.5 Z" fill="#d78c42"/>
+  <!-- 杯盖 -->
+  <path d="M490 309.5 V223.3 A62 21 0 0 1 614 223.3 V309.5 A62 22 0 0 0 490 309.5 Z" fill="#2b323b"/>
+  <ellipse cx="552" cy="223.3" rx="62" ry="21" fill="#1f2429"/>
+  <!-- 提环靠前一侧的腿 -->
+  <path d="M604.6 235.4 V252" fill="none" stroke="#2f3338" stroke-width="10" stroke-linecap="round"/>
+  <!-- 底座 -->
+  <path d="M474 641 V668 A78 27 0 0 0 630 668 V641 A75 26 0 0 1 474 641 Z" fill="#3a3f46"/>
+
+  <!-- 部件标注 -->
+  <g stroke="#1c2026" stroke-width="1" fill="none">
+    <path d="M600 190 H700 M614 270 H700 M615.4 317 H700 M627 500 H700 M630 655 H700 M840 700 H880"/>
+  </g>
+  <g fill="#1c2026">
+    <circle cx="600" cy="190" r="3"/>
+    <circle cx="614" cy="270" r="3"/>
+    <circle cx="615.4" cy="317" r="3"/>
+    <circle cx="627" cy="500" r="3"/>
+    <circle cx="630" cy="655" r="3"/>
+    <circle cx="840" cy="700" r="3"/>
+  </g>
+  <g font-size="14" fill="#1c2026">
+    <text x="708" y="195">提环 TorusGeometry</text>
+    <text x="708" y="275">杯盖 CylinderGeometry</text>
+    <text x="708" y="322">密封圈 CylinderGeometry</text>
+    <text x="708" y="505">杯身 LatheGeometry</text>
+    <text x="708" y="660">底座 CylinderGeometry</text>
+    <text x="888" y="705">展台 CylinderGeometry</text>
+  </g>
+
+  <!-- 参数面板 -->
+  <rect x="1104" y="16" width="320" height="868" rx="12" fill="#ffffff" stroke="#d9dee5"/>
+  <text x="1124" y="50" font-size="12" fill="#5b6470">产品展示 · Visual Coding 3D 场景 · 难度：中等</text>
+  <text x="1124" y="82" font-size="22" font-weight="600" fill="#1c2026">便携保温杯展示台</text>
+
+  <!-- 当前配色 -->
+  <rect x="1118" y="104" width="292" height="168" rx="10" fill="#ffffff" stroke="#d9dee5"/>
+  <text x="1132" y="128" font-size="12" fill="#5b6470" letter-spacing="1">当前配色</text>
+  <text x="1132" y="162" font-size="20" font-weight="600" fill="#1c2026">澄蓝·雨后</text>
+  <g font-size="14" fill="#5b6470">
+    <text x="1132" y="196">高度</text>
+    <text x="1132" y="224">直径</text>
+    <text x="1132" y="252">容量</text>
+  </g>
+  <g font-size="16" font-weight="600" fill="#1c2026" text-anchor="end">
+    <text x="1396" y="196">195 mm</text>
+    <text x="1396" y="224">69 mm</text>
+    <text x="1396" y="252">480 mL</text>
+  </g>
+
+  <!-- 配色按钮 -->
+  <rect x="1118" y="286" width="292" height="180" rx="10" fill="#ffffff" stroke="#d9dee5"/>
+  <text x="1132" y="310" font-size="12" fill="#5b6470" letter-spacing="1">配色</text>
+  <rect x="1132" y="322" width="268" height="40" rx="8" fill="#eef4ff" stroke="#1f6feb"/>
+  <rect x="1132" y="370" width="268" height="40" rx="8" fill="#ffffff" stroke="#d9dee5"/>
+  <rect x="1132" y="418" width="268" height="40" rx="8" fill="#ffffff" stroke="#d9dee5"/>
+  <g stroke="#1c2026" stroke-opacity="0.18">
+    <circle cx="1152" cy="342" r="8" fill="#4277b8"/>
+    <circle cx="1168" cy="342" r="8" fill="#2b323b"/>
+    <circle cx="1184" cy="342" r="8" fill="#d78c42"/>
+    <circle cx="1152" cy="390" r="8" fill="#b66243"/>
+    <circle cx="1168" cy="390" r="8" fill="#433732"/>
+    <circle cx="1184" cy="390" r="8" fill="#499cd0"/>
+    <circle cx="1152" cy="438" r="8" fill="#3a9273"/>
+    <circle cx="1168" cy="438" r="8" fill="#354540"/>
+    <circle cx="1184" cy="438" r="8" fill="#dfc24e"/>
+  </g>
+  <g font-size="14" fill="#1c2026">
+    <text x="1206" y="347">澄蓝·雨后</text>
+    <text x="1206" y="395">陶橙·汐光</text>
+    <text x="1206" y="443">蕨绿·霜降</text>
+  </g>
+
+  <!-- 部件清单 -->
+  <rect x="1118" y="480" width="292" height="220" rx="10" fill="#ffffff" stroke="#d9dee5"/>
+  <text x="1132" y="504" font-size="12" fill="#5b6470" letter-spacing="1">部件</text>
+  <g stroke="#1c2026" stroke-opacity="0.18">
+    <circle cx="1140" cy="528" r="8" fill="#4277b8"/>
+    <circle cx="1140" cy="554" r="8" fill="#2b323b"/>
+    <circle cx="1140" cy="580" r="8" fill="#d78c42"/>
+    <circle cx="1140" cy="606" r="8" fill="#2f3338"/>
+    <circle cx="1140" cy="632" r="8" fill="#3a3f46"/>
+    <circle cx="1140" cy="658" r="8" fill="#a7afba"/>
+  </g>
+  <g font-size="14" fill="#1c2026">
+    <text x="1156" y="533">杯身</text>
+    <text x="1156" y="559">杯盖</text>
+    <text x="1156" y="585">密封圈</text>
+    <text x="1156" y="611">提环</text>
+    <text x="1156" y="637">底座</text>
+    <text x="1156" y="663">展台</text>
+  </g>
+  <g font-size="12" fill="#5b6470" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace">
+    <text x="1212" y="533">LatheGeometry</text>
+    <text x="1212" y="559">CylinderGeometry</text>
+    <text x="1212" y="585">CylinderGeometry</text>
+    <text x="1212" y="611">TorusGeometry</text>
+    <text x="1212" y="637">CylinderGeometry</text>
+    <text x="1212" y="663">CylinderGeometry</text>
+  </g>
+  <text x="1132" y="686" font-size="12" fill="#5b6470">视角 方位 35.0° · 俯仰 20.0° · 距离 6.70</text>
+
+  <!-- 操作提示 -->
+  <g font-size="12" fill="#5b6470">
+    <text x="1124" y="846">拖拽旋转 · 滚轮缩放</text>
+    <text x="1124" y="866">俯仰 5°–80° · 距离 3.2–10.0</text>
+    <text x="24" y="896" font-size="11">1440 × 900 首屏 · 布局参考图（自绘，虚构示例）</text>
+  </g>
+</svg>
